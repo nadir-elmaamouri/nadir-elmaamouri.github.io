@@ -11,20 +11,44 @@
 <body>
 
 <!-- ============ NAVIGATION ============ -->
+<!-- Traduction : chaque élément data-i18n="clé" a sa version anglaise dans i18n.js. -->
 <header class="nav" id="top">
   <div class="nav-in">
     <a class="brand" href="#top"><span class="brand-mark">NE</span><span class="brand-name">Nadir EL MAAMOURI</span></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="links">
-      <a href="#moi">Moi</a>
-      <a href="#experiences">Expériences</a>
-      <a href="#banc-vtms">Banc VTMS</a>
-      <a href="#realisations">Réalisations</a>
-      <a href="#competences">Compétences</a>
-      <a href="#logiciels">Logiciels</a>
-      <a href="#formation">Formation</a>
-      <a class="cta" href="#contact">Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="links">
+        <!-- Menu regroupé : chaque .dd est un sous-menu (survol sur ordinateur, liste dépliée sur mobile) -->
+        <div class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false"><span data-i18n="nav.g1">Profil</span><i aria-hidden="true"></i></button>
+          <div class="dd-menu">
+            <a href="#moi"><span data-i18n="nav.moi">Moi</span><small data-i18n="nav.moi.s">Qui je suis, en bref</small></a>
+            <a href="#experiences"><span data-i18n="nav.exp">Expériences</span><small data-i18n="nav.exp.s">DANA · Stellantis</small></a>
+            <a href="#recommandations"><span data-i18n="nav.reco">Recommandations</span><small data-i18n="nav.reco.s">Ce qu'en disent mes anciens chefs</small></a>
+          </div>
+        </div>
+        <div class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false"><span data-i18n="nav.g2">Projets</span><i aria-hidden="true"></i></button>
+          <div class="dd-menu">
+            <a href="#banc-vtms"><span data-i18n="nav.vtms">Banc VTMS</span><small data-i18n="nav.vtms.s">AVL ThermalLab™ chez DANA</small></a>
+            <a href="#realisations"><span data-i18n="nav.real">Réalisations</span><small data-i18n="nav.real.s">Conférences et résultats clés</small></a>
+          </div>
+        </div>
+        <div class="dd">
+          <button type="button" class="dd-btn" aria-expanded="false"><span data-i18n="nav.g3">Expertise</span><i aria-hidden="true"></i></button>
+          <div class="dd-menu">
+            <a href="#competences"><span data-i18n="nav.comp">Compétences</span><small data-i18n="nav.comp.s">Thermique, simulation, essais</small></a>
+            <a href="#logiciels"><span data-i18n="nav.log">Logiciels</span><small data-i18n="nav.log.s">GT-SUITE, Amesim, STAR-CCM+…</small></a>
+            <a href="#formation"><span data-i18n="nav.form">Formation</span><small data-i18n="nav.form.s">Diplômes et certificats</small></a>
+          </div>
+        </div>
+        <a class="cta" href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -32,17 +56,18 @@
 <section class="hero">
   <div class="hero-in">
     <div class="hero-txt">
-      <div class="kicker">Du modèle 1D au véhicule</div>
-      <h1>Calcul et simulation numérique&nbsp;/<br><span>gestion thermique des ICE / xEV</span></h1>
-      <p class="lead">Powertrain · Simulation 1D et CFD · Jumeaux numériques · HiL temps réel<br>Batterie · Électronique de puissance · HVAC · Pompe à chaleur</p>
+      <div class="kicker" data-i18n="hero.kicker">Du modèle 1D au véhicule</div>
+      <h1 data-i18n="hero.h1">Calcul et simulation numérique&nbsp;/<br><span>gestion thermique des ICE / xEV</span></h1>
+      <p class="lead" data-i18n="hero.lead">Powertrain · Simulation 1D et CFD · Jumeaux numériques · HiL temps réel<br>Batterie · Électronique de puissance · HVAC · Pompe à chaleur</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#realisations">Voir mes réalisations</a>
-        <a class="btn ghost" href="assets/CV_Nadir_EL_MAAMOURI.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
+        <a class="btn primary" href="#realisations" data-i18n="hero.btn1">Voir mes réalisations</a>
+        <a class="btn ghost" href="assets/CV_Nadir_EL_MAAMOURI.pdf" data-cv target="_blank" rel="noopener" data-i18n="hero.btn2">Télécharger le CV</a>
       </div>
-      <div class="avail"><span class="dot"></span>Disponible début mars 2027 · Mobilité France entière</div>
+      <div class="avail"><span class="dot"></span><span data-i18n="hero.avail">Disponible début mars 2027 · Mobilité France entière</span></div>
+      <a class="hero-gttc" href="#gttc"><span>🏆</span><span data-i18n="hero.gttc">Intervenant à la GT-SUITE Conference 2026 · Presenter Award</span></a>
     </div>
     <div class="hero-viz">
-      <canvas id="thermo" width="760" height="330" aria-label="Carte thermique d'un véhicule électrique"></canvas>
+      <canvas id="thermo" width="760" height="330" aria-label="Carte thermique d'un véhicule électrique" data-i18n-aria="hero.canvas"></canvas>
       <canvas id="flow" width="760" height="330" aria-hidden="true"></canvas>
     </div>
   </div>
@@ -53,84 +78,84 @@
 <section class="section" id="moi">
   <div class="wrap about">
     <div class="about-photo">
-      <div class="ring"><img src="assets/photo.png" alt="Portrait de Nadir EL MAAMOURI"></div>
+      <div class="ring"><img src="assets/photo.png" alt="Portrait de Nadir EL MAAMOURI" data-i18n-alt="moi.alt"></div>
     </div>
     <div class="about-txt">
-      <div class="eyebrow">01 · Moi</div>
-      <h2>Ingénieur Simulation &amp; Gestion Thermique Véhicule</h2>
-      <p>Sept ans de simulation thermique sur véhicules thermiques et électriques, d'abord chez <b>Stellantis</b>, puis chez <b>DANA Thermal Products</b>. Je modélise en 0D/1D et en CFD les boucles thermo-hydrauliques&nbsp;: refroidissement batterie et électronique de puissance, HVAC, pompe à chaleur, fluides frigorigènes nouvelle génération.</p>
-      <p>Ce qui m'intéresse, c'est le passage du modèle au matériel&nbsp;: recaler un modèle sur les essais, le faire tourner en temps réel sur un banc HiL, et s'en servir pour prendre de vraies décisions de conception.</p>
+      <div class="eyebrow" data-i18n="moi.eyebrow">01 · Moi</div>
+      <h2 data-i18n="moi.h2">Ingénieur Simulation &amp; Gestion Thermique Véhicule</h2>
+      <p data-i18n="moi.p1">Sept ans de simulation thermique sur véhicules thermiques et électriques, d'abord chez <b>Stellantis</b>, puis chez <b>DANA Thermal Products</b>. Je modélise en 0D/1D et en CFD les boucles thermo-hydrauliques&nbsp;: refroidissement batterie et électronique de puissance, HVAC, pompe à chaleur, fluides frigorigènes nouvelle génération.</p>
+      <p data-i18n="moi.p2">Ce qui m'intéresse, c'est le passage du modèle au matériel&nbsp;: recaler un modèle sur les essais, le faire tourner en temps réel sur un banc HiL, et s'en servir pour prendre de vraies décisions de conception.</p>
       <div class="facts">
-        <div><span>Localisation</span>Noyon (60), France</div>
-        <div><span>Langues</span>Français · Anglais · Arabe</div>
-        <div><span>Disponibilité</span>Début mars 2027</div>
+        <div><span data-i18n="moi.loc">Localisation</span>Noyon (60), France</div>
+        <div><span data-i18n="moi.lang">Langues</span><b class="plain" data-i18n="moi.langv">Français · Anglais · Arabe</b></div>
+        <div><span data-i18n="moi.dispo">Disponibilité</span><b class="plain" data-i18n="moi.dispov">Début mars 2027</b></div>
       </div>
     </div>
   </div>
 
   <div class="wrap stats">
-    <div class="stat"><div class="num" data-count="7" data-suffix=" ans">0</div><p>d'expérience en simulation thermique automobile</p></div>
-    <div class="stat"><div class="num" data-count="10" data-prefix="−" data-suffix="&nbsp;%">0</div><p>de temps de charge rapide, validé sur banc HiL</p></div>
-    <div class="stat"><div class="num" data-count="5" data-prefix="&lt;&nbsp;" data-suffix="&nbsp;%">0</div><p>d'écart entre simulation et essais physiques</p></div>
-    <div class="stat"><div class="num" data-count="5" data-prefix="÷">0</div><p>sur le temps de post-traitement grâce à l'automatisation</p></div>
+    <div class="stat"><div class="num" data-count="7" data-suffix=" ans" data-suffix-en=" yrs">0</div><p data-i18n="stat.1">d'expérience en simulation thermique automobile</p></div>
+    <div class="stat"><div class="num" data-count="10" data-prefix="−" data-suffix="&nbsp;%" data-suffix-en="%">0</div><p data-i18n="stat.2">de temps de charge rapide, validé sur banc HiL</p></div>
+    <div class="stat"><div class="num" data-count="5" data-prefix="&lt;&nbsp;" data-suffix="&nbsp;%" data-suffix-en="%">0</div><p data-i18n="stat.3">d'écart entre simulation et essais physiques</p></div>
+    <div class="stat"><div class="num" data-count="5" data-prefix="÷">0</div><p data-i18n="stat.4">sur le temps de post-traitement grâce à l'automatisation</p></div>
   </div>
 </section>
 
 <!-- ============ EXPERIENCES ============ -->
 <section class="section alt" id="experiences">
   <div class="wrap">
-    <div class="eyebrow">02 · Parcours</div>
-    <h2>Expériences</h2>
+    <div class="eyebrow" data-i18n="exp.eyebrow">02 · Parcours</div>
+    <h2 data-i18n="exp.h2">Expériences</h2>
 
     <div class="timeline">
       <article class="job reveal">
         <div class="job-head">
           <div>
-            <h3>Ingénieur Simulation &amp; Validation Système</h3>
+            <h3 data-i18n="dana.h3">Ingénieur Simulation &amp; Validation Système</h3>
             <div class="co">DANA Thermal Products · Guiscard (60)</div>
           </div>
-          <div class="date">Fév. 2024 – Janv. 2027</div>
+          <div class="date" data-i18n="dana.date">Fév. 2024 – Janv. 2027</div>
         </div>
         <div class="job-cols">
           <div>
-            <h4>Systèmes de refroidissement &amp; boucles thermiques</h4>
+            <h4 data-i18n="dana.h4a">Systèmes de refroidissement &amp; boucles thermiques</h4>
             <ul>
-              <li>Modélisation 0D/1D et optimisation d'échangeurs avancés, plaques froides et chillers pour modules de puissance et batteries.</li>
-              <li>Simulation 1D d'architectures HVAC, pompe à chaleur et boucles thermiques avec fluides frigorigènes nouvelle génération.</li>
-              <li>Analyse des transferts thermiques et pertes de charge pour dimensionner les circuits.</li>
-              <li>Stratégie thermique BMS et refroidissement batterie&nbsp;: <b>plus de 10&nbsp;% de temps de charge rapide en moins</b>.</li>
+              <li data-i18n="dana.a1">Modélisation 0D/1D et optimisation d'échangeurs avancés, plaques froides et chillers pour modules de puissance et batteries.</li>
+              <li data-i18n="dana.a2">Simulation 1D d'architectures HVAC, pompe à chaleur et boucles thermiques avec fluides frigorigènes nouvelle génération.</li>
+              <li data-i18n="dana.a3">Analyse des transferts thermiques et pertes de charge pour dimensionner les circuits.</li>
+              <li data-i18n="dana.a4">Stratégie thermique BMS et refroidissement batterie&nbsp;: <b>plus de 10&nbsp;% de temps de charge rapide en moins</b>.</li>
             </ul>
           </div>
           <div>
-            <h4>Corrélation, essais &amp; virtualisation</h4>
+            <h4 data-i18n="dana.h4b">Corrélation, essais &amp; virtualisation</h4>
             <ul>
-              <li>Recalage des modèles sur mesures de bancs d'essai&nbsp;: <b>moins de 5&nbsp;% d'écart</b>.</li>
-              <li>Modèles temps réel pour plateformes HiL, cycles d'usage réels en chambre climatique.</li>
-              <li>Jumeaux numériques prédictifs du comportement thermo-hydraulique à l'échelle véhicule.</li>
-              <li>Automatisation du post-traitement&nbsp;: <b>temps divisé par 5</b>.</li>
-              <li>Participation à l'installation du <b>banc VTMS AVL ThermalLab™</b>&nbsp;: modèles temps réel HiL et intégration Model.CONNECT.</li>
+              <li data-i18n="dana.b1">Recalage des modèles sur mesures de bancs d'essai&nbsp;: <b>moins de 5&nbsp;% d'écart</b>.</li>
+              <li data-i18n="dana.b2">Modèles temps réel pour plateformes HiL, cycles d'usage réels en chambre climatique.</li>
+              <li data-i18n="dana.b3">Jumeaux numériques prédictifs du comportement thermo-hydraulique à l'échelle véhicule.</li>
+              <li data-i18n="dana.b4">Automatisation du post-traitement&nbsp;: <b>temps divisé par 5</b>.</li>
+              <li data-i18n="dana.b5">Participation à l'installation du <b>banc VTMS AVL ThermalLab™</b>&nbsp;: modèles temps réel HiL et intégration Model.CONNECT.</li>
             </ul>
           </div>
         </div>
-        <div class="tags"><span>GT-SUITE</span><span>AMESim</span><span>HiL</span><span>BMS</span><span>Pompe à chaleur</span><span>Python</span></div>
+        <div class="tags"><span>GT-SUITE</span><span>AMESim</span><span>HiL</span><span>BMS</span><span data-i18n="tag.pac">Pompe à chaleur</span><span>Python</span></div>
       </article>
 
-      <div class="gap-note reveal">Oct. 2023 – Janv. 2024 · Installation en France</div>
+      <div class="gap-note reveal" data-i18n="exp.gap">Oct. 2023 – Janv. 2024 · Installation en France</div>
 
       <article class="job reveal">
         <div class="job-head">
           <div>
-            <h3>Ingénieur Simulation Thermique &amp; Hydraulique 1D/3D</h3>
-            <div class="co">STELLANTIS · Casablanca, Maroc</div>
+            <h3 data-i18n="stl.h3">Ingénieur Simulation Thermique &amp; Hydraulique 1D/3D</h3>
+            <div class="co" data-i18n="stl.co">STELLANTIS · Casablanca, Maroc</div>
           </div>
-          <div class="date">Sept. 2019 – Sept. 2023</div>
+          <div class="date" data-i18n="stl.date">Sept. 2019 – Sept. 2023</div>
         </div>
         <ul>
-          <li>Modélisation 1D/3D (GT-SUITE, AMESim, MATLAB/Simulink, STAR-CCM+) des boucles d'eau, d'air et des systèmes HVAC.</li>
-          <li>Études CFD 3D hydrauliques et thermiques&nbsp;: maillages complexes, pertes de charge, écoulements et transferts thermiques.</li>
-          <li>Calibration des modèles sur données d'essais (véhicules, bancs, fournisseurs).</li>
-          <li>Analyses de sensibilité, robustesse et optimisation paramétrique (DoE, Monte Carlo).</li>
-          <li>Coordination avec clients, fournisseurs, sous-traitants et équipes internes&nbsp;; restitution en rapports et présentations.</li>
+          <li data-i18n="stl.1">Modélisation 1D/3D (GT-SUITE, AMESim, MATLAB/Simulink, STAR-CCM+) des boucles d'eau, d'air et des systèmes HVAC.</li>
+          <li data-i18n="stl.2">Études CFD 3D hydrauliques et thermiques&nbsp;: maillages complexes, pertes de charge, écoulements et transferts thermiques.</li>
+          <li data-i18n="stl.3">Calibration des modèles sur données d'essais (véhicules, bancs, fournisseurs).</li>
+          <li data-i18n="stl.4">Analyses de sensibilité, robustesse et optimisation paramétrique (DoE, Monte Carlo).</li>
+          <li data-i18n="stl.5">Coordination avec clients, fournisseurs, sous-traitants et équipes internes&nbsp;; restitution en rapports et présentations.</li>
         </ul>
         <div class="tags"><span>STAR-CCM+</span><span>CFD 3D</span><span>MATLAB/Simulink</span><span>DoE</span><span>Monte Carlo</span></div>
       </article>
@@ -141,26 +166,26 @@
 <!-- ============ PROJET PHARE : BANC VTMS AVL ============ -->
 <section class="section vtms" id="banc-vtms">
   <div class="wrap">
-    <div class="eyebrow">03 · Projet phare</div>
-    <h2>Installation du banc VTMS <span class="hl">AVL ThermalLab™</span> chez DANA</h2>
-    <p class="intro">Sur le site de Guiscard (60), DANA s'est doté d'un environnement de validation AVL ThermalLab™ qui combine simulation, essais et hardware-in-the-loop. Le système de gestion thermique (VTMS) complet, ou un seul composant, est testé sur banc dans un véhicule et un environnement émulés, sans prototype ni dépendance à la météo.</p>
+    <div class="eyebrow" data-i18n="vtms.eyebrow">03 · Projet phare</div>
+    <h2 data-i18n="vtms.h2">Installation du banc VTMS <span class="hl">AVL ThermalLab™</span> chez DANA</h2>
+    <p class="intro" data-i18n="vtms.intro">Sur le site de Guiscard (60), DANA s'est doté d'un environnement de validation AVL ThermalLab™ qui combine simulation, essais et hardware-in-the-loop. Le système de gestion thermique (VTMS) complet, ou un seul composant, est testé sur banc dans un véhicule et un environnement émulés, sans prototype ni dépendance à la météo.</p>
 
     <div class="vtms-hero reveal">
       <figure class="vtms-main">
-        <img src="assets/avl/thermallab-vehicule-virtuel.webp" alt="Banc AVL ThermalLab avec véhicule virtuel autour de la boucle thermique" loading="lazy" data-zoom>
-        <figcaption>Le VTMS réel sur banc, intégré dans un véhicule virtuel simulé en temps réel.</figcaption>
+        <img src="assets/avl/thermallab-vehicule-virtuel.webp" alt="Banc AVL ThermalLab avec véhicule virtuel autour de la boucle thermique" data-i18n-alt="vtms.alt0" loading="lazy" data-zoom>
+        <figcaption data-i18n="vtms.cap0">Le VTMS réel sur banc, intégré dans un véhicule virtuel simulé en temps réel.</figcaption>
       </figure>
       <div class="vtms-side">
-        <h3>Mon rôle</h3>
+        <h3 data-i18n="vtms.role">Mon rôle</h3>
         <div class="role">
           <div class="role-ic">1D</div>
-          <div><h4>Modèles temps réel HiL</h4><p>Développement des modèles 1D du véhicule et de son environnement qui tournent en temps réel autour de l'unité testée&nbsp;: cycles de roulage, conditions climatiques, composants absents du banc.</p></div>
+          <div><h4 data-i18n="vtms.r1h">Modèles temps réel HiL</h4><p data-i18n="vtms.r1p">Développement des modèles 1D du véhicule et de son environnement qui tournent en temps réel autour de l'unité testée&nbsp;: cycles de roulage, conditions climatiques, composants absents du banc.</p></div>
         </div>
         <div class="role">
           <div class="role-ic">MC</div>
-          <div><h4>Intégration Model.CONNECT</h4><p>Couplage des modèles sur le banc avec AVL Model.CONNECT&nbsp;: co-simulation, échanges de signaux avec le banc et les unités de conditionnement.</p></div>
+          <div><h4 data-i18n="vtms.r2h">Intégration Model.CONNECT</h4><p data-i18n="vtms.r2p">Couplage des modèles sur le banc avec AVL Model.CONNECT&nbsp;: co-simulation, échanges de signaux avec le banc et les unités de conditionnement.</p></div>
         </div>
-        <div class="vtms-chips"><span>VTMS complet ou sous-système</span><span>Véhicule émulé</span><span>Chambre climatique</span><span>Conditionnement fluides</span><span>HiL temps réel</span></div>
+        <div class="vtms-chips"><span data-i18n="vtms.c1">VTMS complet ou sous-système</span><span data-i18n="vtms.c2">Véhicule émulé</span><span data-i18n="vtms.c3">Chambre climatique</span><span data-i18n="vtms.c4">Conditionnement fluides</span><span data-i18n="vtms.c5">HiL temps réel</span></div>
         <div class="card-links">
           <a href="https://lnkd.in/p/eXhvfvrB" target="_blank" rel="noopener">Success story DANA × AVL ↗</a>
           <a href="https://www.avl.com/en/testing-solutions/e-mobility-testing/thermal-testing/avl-thermallab" target="_blank" rel="noopener">AVL ThermalLab™ ↗</a>
@@ -170,106 +195,161 @@
 
     <!-- Boucle modèle ↔ banc -->
     <div class="loop reveal">
-      <div class="loop-step"><span class="n">1</span><h4>Modèle véhicule 1D</h4><p>Véhicule, conducteur et environnement simulés en temps réel</p></div>
+      <div class="loop-step"><span class="n">1</span><h4 data-i18n="loop.1h">Modèle véhicule 1D</h4><p data-i18n="loop.1p">Véhicule, conducteur et environnement simulés en temps réel</p></div>
       <div class="loop-arrow" aria-hidden="true"></div>
-      <div class="loop-step hot"><span class="n">2</span><h4>Model.CONNECT</h4><p>Co-simulation et échange des consignes avec le banc</p></div>
+      <div class="loop-step hot"><span class="n">2</span><h4>Model.CONNECT</h4><p data-i18n="loop.2p">Co-simulation et échange des consignes avec le banc</p></div>
       <div class="loop-arrow" aria-hidden="true"></div>
-      <div class="loop-step"><span class="n">3</span><h4>Banc ThermalLab</h4><p>Boucles de refroidissement, HVAC, pompe à chaleur réels</p></div>
+      <div class="loop-step"><span class="n">3</span><h4 data-i18n="loop.3h">Banc ThermalLab</h4><p data-i18n="loop.3p">Boucles de refroidissement, HVAC, pompe à chaleur réels</p></div>
       <div class="loop-arrow" aria-hidden="true"></div>
-      <div class="loop-step"><span class="n">4</span><h4>Mesures &amp; corrélation</h4><p>Retour des mesures dans le modèle, recalage, stratégies de contrôle</p></div>
+      <div class="loop-step"><span class="n">4</span><h4 data-i18n="loop.4h">Mesures &amp; corrélation</h4><p data-i18n="loop.4p">Retour des mesures dans le modèle, recalage, stratégies de contrôle</p></div>
     </div>
 
     <div class="gallery">
-      <figure class="reveal"><img src="assets/avl/thermallab-banc.webp" alt="Vue d'ensemble du banc AVL ThermalLab" loading="lazy" data-zoom><figcaption>Vue d'ensemble du banc</figcaption></figure>
-      <figure class="reveal"><img src="assets/avl/thermallab-setup.webp" alt="Chambre de test ThermalLab ouverte" loading="lazy" data-zoom><figcaption>Chambre de test et unité sous essai</figcaption></figure>
-      <figure class="reveal"><img src="assets/avl/chambre-climatique.webp" alt="Chambre climatique AVL" loading="lazy" data-zoom><figcaption>Chambre climatique</figcaption></figure>
-      <figure class="reveal"><img src="assets/avl/thermallab-scene.webp" alt="Unités de conditionnement AVL" loading="lazy" data-zoom><figcaption>Unités de conditionnement des fluides</figcaption></figure>
+      <figure class="reveal"><img src="assets/avl/thermallab-banc.webp" alt="Vue d'ensemble du banc AVL ThermalLab" data-i18n-alt="gal.a1" loading="lazy" data-zoom><figcaption data-i18n="gal.1">Vue d'ensemble du banc</figcaption></figure>
+      <figure class="reveal"><img src="assets/avl/thermallab-setup.webp" alt="Chambre de test ThermalLab ouverte" data-i18n-alt="gal.a2" loading="lazy" data-zoom><figcaption data-i18n="gal.2">Chambre de test et unité sous essai</figcaption></figure>
+      <figure class="reveal"><img src="assets/avl/chambre-climatique.webp" alt="Chambre climatique AVL" data-i18n-alt="gal.a3" loading="lazy" data-zoom><figcaption data-i18n="gal.3">Chambre climatique</figcaption></figure>
+      <figure class="reveal"><img src="assets/avl/thermallab-scene.webp" alt="Unités de conditionnement AVL" data-i18n-alt="gal.a4" loading="lazy" data-zoom><figcaption data-i18n="gal.4">Unités de conditionnement des fluides</figcaption></figure>
     </div>
-    <p class="credit">Visuels&nbsp;: © AVL List GmbH, avl.com</p>
+    <p class="credit" data-i18n="vtms.credit">Visuels&nbsp;: © AVL List GmbH, avl.com</p>
   </div>
 </section>
 
-<div class="lightbox" hidden><img alt=""><button aria-label="Fermer">×</button></div>
+<div class="lightbox" hidden><img alt=""><button aria-label="Fermer" data-i18n-aria="lb.close">×</button></div>
 
 <!-- ============ REALISATIONS ============ -->
 <!-- Photos : déposer les images dans assets/realisations/ avec le nom indiqué dans src.
      Tant que l'image n'existe pas, une illustration de remplacement s'affiche. -->
 <section class="section" id="realisations">
   <div class="wrap">
-    <div class="eyebrow">04 · Projets &amp; conférences</div>
-    <h2>Réalisations</h2>
-    <p class="intro">Projets, interventions et résultats marquants. Les liens ouvrent la publication LinkedIn associée.</p>
+    <div class="eyebrow" data-i18n="real.eyebrow">04 · Projets &amp; conférences</div>
+    <h2 data-i18n="real.h2">Réalisations</h2>
+    <p class="intro" data-i18n="real.intro">Projets, interventions et résultats marquants. Les liens ouvrent la publication LinkedIn associée.</p>
+
+    <!-- Mise en avant : intervention GTTC 2026 -->
+    <article class="feature reveal" id="gttc">
+      <div class="feature-media">
+        <figure class="feature-main">
+          <img src="assets/realisations/gttc-2026.jpg" alt="Nadir EL MAAMOURI au pupitre de la GT Technical Conference 2026 à Hanau" data-i18n-alt="c1.alt" data-zoom>
+          <span class="feature-tag" data-i18n="c1.tag">Sur scène · GTTC 2026</span>
+        </figure>
+        <div class="feature-thumbs">
+          <figure><img src="assets/realisations/gttc-2026-correlation.jpg" alt="Diapositive « Prediction &amp; Optimization » : corrélation modèle / essais" data-i18n-alt="c1.alt2" loading="lazy" data-zoom></figure>
+          <figure><img src="assets/realisations/gttc-2026-dana.jpg" alt="Présentation de l'offre produits DANA à la GTTC" data-i18n-alt="c1.alt3" loading="lazy" data-zoom></figure>
+          <figure><img src="assets/realisations/gttc-2026-award.jpg" alt="Trophée Presenter Award GTTC 2026 et badge de Nadir EL MAAMOURI" data-i18n-alt="c1.alt4" loading="lazy" data-zoom></figure>
+        </div>
+      </div>
+      <div class="feature-body">
+        <div class="feature-badges">
+          <span class="badge orange" data-i18n="c1.badge">Conférence · 24–25 mars 2026</span>
+          <span class="award">🏆 Presenter Award</span>
+        </div>
+        <h3 data-i18n="c1.h3">Intervenant à la GT-SUITE Conference (GTTC), Hanau</h3>
+        <p data-i18n="c1.p">J'ai présenté sur la scène principale de la conférence technique de Gamma Technologies les travaux de simulation thermique menés chez DANA, devant la communauté GT-SUITE européenne.</p>
+        <ul class="feature-points">
+          <li data-i18n="c1.k1">Modèle GT-SUITE d'échangeur calibré sur un premier design, puis validé sur deux nouveaux designs</li>
+          <li data-i18n="c1.k2"><b>Erreur moyenne ≤ 5&nbsp;%</b> sur la puissance échangée et les pertes de charge côté fluide frigorigène et côté liquide de refroidissement</li>
+          <li data-i18n="c1.k3">Un modèle prédictif, prêt pour les décisions de dimensionnement</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://lnkd.in/p/eA58YYBD" target="_blank" rel="noopener" data-i18n="c1.l1">Annonce ↗</a>
+          <a href="https://lnkd.in/p/ek3CdMcj" target="_blank" rel="noopener" data-i18n="c1.l2">Retour sur l'intervention ↗</a>
+        </div>
+      </div>
+    </article>
 
     <div class="cards">
-      <article class="card reveal">
-        <div class="media" data-ph="talk"><img src="assets/realisations/gttc-2026.jpg" alt="GTTC 2026 à Hanau" loading="lazy"></div>
-        <div class="card-body">
-          <span class="badge orange">Conférence · Mars 2026</span>
-          <h3>Intervenant à la GT-SUITE Conference (GTTC), Hanau</h3>
-          <p>Présentation des travaux de gestion thermique menés chez DANA devant la communauté GT-SUITE européenne.</p>
-          <div class="card-links">
-            <a href="https://lnkd.in/p/eA58YYBD" target="_blank" rel="noopener">Annonce ↗</a>
-            <a href="https://lnkd.in/p/ek3CdMcj" target="_blank" rel="noopener">Retour sur l'intervention ↗</a>
-          </div>
-        </div>
-      </article>
 
       <article class="card reveal">
         <div class="media" data-ph="event"><img src="assets/realisations/avl-techday-2026.jpg" alt="AVL TechDay 2026" loading="lazy"></div>
         <div class="card-body">
-          <span class="badge blue">Événement · 2026</span>
+          <span class="badge blue" data-i18n="c2.badge">Événement · 2026</span>
           <h3>AVL TechDay 2026</h3>
-          <p>Participation à l'AVL TechDay avec DANA&nbsp;: virtualisation, co-simulation et intégration des modèles sur bancs.</p>
+          <p data-i18n="c2.p">Participation à l'AVL TechDay avec DANA&nbsp;: virtualisation, co-simulation et intégration des modèles sur bancs.</p>
           <div class="card-links">
-            <a href="https://lnkd.in/p/eAp6YjXR" target="_blank" rel="noopener">Publication ↗</a>
+            <a href="https://lnkd.in/p/eAp6YjXR" target="_blank" rel="noopener" data-i18n="c2.l1">Publication ↗</a>
           </div>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="media" data-ph="battery"><img src="assets/realisations/charge-rapide-hil.jpg" alt="Banc HiL charge rapide" loading="lazy"></div>
+        <div class="media" data-ph="battery"><img src="assets/realisations/charge-rapide-hil.jpg" alt="Banc HiL charge rapide" data-i18n-alt="c3.alt" loading="lazy"></div>
         <div class="card-body">
-          <span class="badge red">Projet · DANA</span>
-          <h3>Charge rapide&nbsp;: −10&nbsp;% de temps de charge</h3>
-          <p>Optimisation de la stratégie thermique du BMS et du refroidissement batterie. Validé sur banc HiL&nbsp;: batterie simulée en temps réel, circuit de refroidissement et climatisation réels.</p>
+          <span class="badge red" data-i18n="c3.badge">Projet · DANA</span>
+          <h3 data-i18n="c3.h3">Charge rapide&nbsp;: −10&nbsp;% de temps de charge</h3>
+          <p data-i18n="c3.p">Optimisation de la stratégie thermique du BMS et du refroidissement batterie. Validé sur banc HiL&nbsp;: batterie simulée en temps réel, circuit de refroidissement et climatisation réels.</p>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="media" data-ph="curve"><img src="assets/realisations/correlation-essais.jpg" alt="Corrélation simulation / essais" loading="lazy"></div>
+        <div class="media" data-ph="curve"><img src="assets/realisations/correlation-essais.jpg" alt="Corrélation simulation / essais" data-i18n-alt="c4.alt" loading="lazy"></div>
         <div class="card-body">
-          <span class="badge teal">Projet · DANA</span>
-          <h3>Corrélation simulation / essais &lt;&nbsp;5&nbsp;%</h3>
-          <p>Recalage des modèles 0D/1D sur les campagnes de bancs d'essai et en chambre climatique, jusqu'à des jumeaux numériques prédictifs.</p>
+          <span class="badge teal" data-i18n="c3.badge">Projet · DANA</span>
+          <h3 data-i18n="c4.h3">Corrélation simulation / essais &lt;&nbsp;5&nbsp;%</h3>
+          <p data-i18n="c4.p">Recalage des modèles 0D/1D sur les campagnes de bancs d'essai et en chambre climatique, jusqu'à des jumeaux numériques prédictifs.</p>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="media" data-ph="code"><img src="assets/realisations/post-traitement.jpg" alt="Automatisation du post-traitement" loading="lazy"></div>
+        <div class="media" data-ph="code"><img src="assets/realisations/post-traitement.jpg" alt="Automatisation du post-traitement" data-i18n-alt="c5.alt" loading="lazy"></div>
         <div class="card-body">
-          <span class="badge yellow">Outil · Python</span>
-          <h3>Post-traitement automatisé, temps ÷&nbsp;5</h3>
-          <p>Chaîne d'analyse des résultats de simulation et d'essais&nbsp;: extraction, comparaison, graphiques et rapports générés automatiquement.</p>
+          <span class="badge yellow" data-i18n="c5.badge">Outil · Python</span>
+          <h3 data-i18n="c5.h3">Post-traitement automatisé, temps ÷&nbsp;5</h3>
+          <p data-i18n="c5.p">Chaîne d'analyse des résultats de simulation et d'essais&nbsp;: extraction, comparaison, graphiques et rapports générés automatiquement.</p>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="media" data-ph="cfd"><img src="assets/realisations/cfd-stellantis.jpg" alt="Étude CFD 3D" loading="lazy"></div>
+        <div class="media" data-ph="cfd"><img src="assets/realisations/cfd-stellantis.jpg" alt="Étude CFD 3D" data-i18n-alt="c6.alt" loading="lazy"></div>
         <div class="card-body">
-          <span class="badge blue">Projet · Stellantis</span>
-          <h3>CFD 3D des boucles d'eau, d'air et HVAC</h3>
-          <p>Maillages complexes, pertes de charge et transferts thermiques sous STAR-CCM+, couplés aux modèles 1D du véhicule.</p>
+          <span class="badge blue" data-i18n="c6.badge">Projet · Stellantis</span>
+          <h3 data-i18n="c6.h3">CFD 3D des boucles d'eau, d'air et HVAC</h3>
+          <p data-i18n="c6.p">Maillages complexes, pertes de charge et transferts thermiques sous STAR-CCM+, couplés aux modèles 1D du véhicule.</p>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ COMPETENCES ============ -->
-<section class="section alt" id="competences">
+<!-- ============ RECOMMANDATIONS ============ -->
+<section class="section alt" id="recommandations">
   <div class="wrap">
-    <div class="eyebrow">05 · Savoir-faire</div>
-    <h2>Compétences</h2>
+    <div class="eyebrow" data-i18n="reco.eyebrow">05 · Ils ont travaillé avec moi</div>
+    <h2 data-i18n="reco.h2">Recommandations</h2>
+    <p class="intro" data-i18n="reco.intro">Quelques mots de responsables avec qui j'ai travaillé chez Stellantis et chez DANA.</p>
+
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote data-i18n="reco.q1">Nadir a été un pilier de l'équipe simulation thermique. Rigoureux sur la corrélation avec les essais et toujours clair dans ses restitutions, il a su faire avancer les projets HVAC et refroidissement moteur avec les fournisseurs comme avec les équipes internes. Je le recommande sans hésiter.</blockquote>
+        <figcaption>
+          <span class="av">BM</span>
+          <span class="who"><b>Badr Mikou</b><span>Head of HVAC and Engine Systems Africa</span><em data-i18n="reco.r1">Stellantis · ancien responsable</em></span>
+        </figcaption>
+      </figure>
+
+      <figure class="quote reveal">
+        <blockquote data-i18n="reco.q2">J'ai travaillé avec Nadir sur les plaques froides et les échangeurs de nos systèmes haute tension. Ses modèles 1D nous ont permis de valider des choix de conception très tôt, et il a toujours pris le temps d'expliquer ses hypothèses à toute l'équipe projet. Un ingénieur fiable et très agréable à travailler.</blockquote>
+        <figcaption>
+          <span class="av">DS</span>
+          <span class="who"><b>Deenadhayalan Somasundaram</b><span>Project Lead, LV/HV PCB Electrical Protection Systems, HV Connectors, Cold Plate &amp; HX</span><em data-i18n="reco.r2">DANA · ancien leader technique</em></span>
+        </figcaption>
+      </figure>
+
+      <figure class="quote reveal">
+        <blockquote data-i18n="reco.q3">Nadir a joué un rôle clé dans la mise en service de notre banc VTMS AVL ThermalLab. Ses modèles temps réel et son intégration sous Model.CONNECT ont rendu le banc opérationnel pour les essais véhicule. Autonome, curieux et toujours partant pour résoudre un problème.</blockquote>
+        <figcaption>
+          <span class="av">DR</span>
+          <span class="who"><b>Dimitri Rousseau</b><span data-i18n="reco.t3">Responsable laboratoire et véhicule, management thermique</span><em data-i18n="reco.r3">DANA · ancien manager</em></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETENCES ============ -->
+<section class="section" id="competences">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="comp.eyebrow">06 · Savoir-faire</div>
+    <h2 data-i18n="comp.h2">Compétences</h2>
 
     <div class="skills">
       <article class="skill reveal">
@@ -281,8 +361,8 @@
           <path class="pipe" d="M14 100 H186" stroke="#5fb3c9" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
           <path class="pipe rev" d="M14 22 H186" stroke="#f2a04a" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
         </svg>
-        <h3>Gestion thermique ICE &amp; xEV</h3>
-        <p>Batterie, électronique de puissance, HVAC, pompe à chaleur, fluides frigorigènes nouvelle génération.</p>
+        <h3 data-i18n="sk1.h">Gestion thermique ICE &amp; xEV</h3>
+        <p data-i18n="sk1.p">Batterie, électronique de puissance, HVAC, pompe à chaleur, fluides frigorigènes nouvelle génération.</p>
       </article>
 
       <article class="skill reveal">
@@ -298,7 +378,7 @@
           <circle class="blip" r="3" fill="#e8e0a8"><animateMotion dur="4s" repeatCount="indefinite" path="M90 50 V30 H160 V50 M150 70 V90 H90 V70"/></circle>
         </svg>
         <h3>Simulation 0D/1D &amp; CFD 3D</h3>
-        <p>Réseaux thermo-hydrauliques, transferts thermiques, pertes de charge, thermodynamique, écoulements 3D.</p>
+        <p data-i18n="sk2.p">Réseaux thermo-hydrauliques, transferts thermiques, pertes de charge, thermodynamique, écoulements 3D.</p>
       </article>
 
       <article class="skill reveal">
@@ -310,8 +390,8 @@
           <path class="wave" d="M158 60 q8 -14 16 0 t16 0" stroke="#5fb3c9" stroke-width="2.5" fill="none"/>
           <text x="100" y="64" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" font-family="Segoe UI,Arial">HiL</text>
         </svg>
-        <h3>Essais &amp; virtualisation</h3>
-        <p>HiL temps réel, jumeaux numériques, corrélation essais/modèles, bancs et chambres climatiques.</p>
+        <h3 data-i18n="sk3.h">Essais &amp; virtualisation</h3>
+        <p data-i18n="sk3.p">HiL temps réel, jumeaux numériques, corrélation essais/modèles, bancs et chambres climatiques.</p>
       </article>
 
       <article class="skill reveal">
@@ -321,53 +401,57 @@
           <path class="trend" d="M40 90 C90 72 120 46 176 26" stroke="#f2a04a" stroke-width="3" fill="none"/>
           <path d="M40 98 C70 98 80 84 100 84 S130 98 160 98" stroke="#d9472b" stroke-width="2" fill="rgba(217,71,43,.15)"/>
         </svg>
-        <h3>Méthodes &amp; données</h3>
-        <p>Plans d'expériences (DoE), Monte Carlo, analyses de sensibilité, analyse de données, automatisation du post-traitement.</p>
+        <h3 data-i18n="sk4.h">Méthodes &amp; données</h3>
+        <p data-i18n="sk4.p">Plans d'expériences (DoE), Monte Carlo, analyses de sensibilité, analyse de données, automatisation du post-traitement.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ LOGICIELS ============ -->
-<section class="section" id="logiciels">
+<section class="section alt" id="logiciels">
   <div class="wrap">
-    <div class="eyebrow">06 · Outils</div>
-    <h2>Logiciels</h2>
+    <div class="eyebrow" data-i18n="log.eyebrow">07 · Outils</div>
+    <h2 data-i18n="log.h2">Logiciels</h2>
 
     <div class="tools-main">
       <div class="tool-main reveal">
         <div class="logo-panel"><img src="assets/logos/gamma-technologies.svg" alt="Logo Gamma Technologies"></div>
-        <h3>GT-SUITE</h3><p>GT-Power · simulation système 0D/1D, boucles thermiques, HVAC, modèles temps réel</p>
+        <h3>GT-SUITE</h3><p data-i18n="log.gt">GT-Power · simulation système 0D/1D, boucles thermiques, HVAC, modèles temps réel</p>
       </div>
       <div class="tool-main reveal">
         <div class="logo-panel"><img src="assets/logos/siemens.svg" alt="Logo Siemens"><span>Simcenter Amesim</span></div>
-        <h3>Simcenter Amesim</h3><p>Systèmes multi-physiques, circuits thermo-hydrauliques et frigorifiques</p>
+        <h3>Simcenter Amesim</h3><p data-i18n="log.ame">Systèmes multi-physiques, circuits thermo-hydrauliques et frigorifiques</p>
       </div>
       <div class="tool-main reveal">
         <div class="logo-panel"><img src="assets/logos/siemens.svg" alt="Logo Siemens"><span>Simcenter STAR-CCM+</span></div>
-        <h3>Simcenter STAR-CCM+</h3><p>CFD 3D, maillage, écoulements et transferts thermiques</p>
+        <h3>Simcenter STAR-CCM+</h3><p data-i18n="log.star">CFD 3D, maillage, écoulements et transferts thermiques</p>
       </div>
     </div>
     <div class="tools">
       <div class="tool reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2b1c14"/><path d="M6 32 L16 26 L22 30 L30 10 L36 22 L42 26 L30 38 Z" fill="#e16737"/><path d="M30 10 L36 22 L42 26 L30 38 Z" fill="#c4451c"/><path d="M6 32 L16 26 L22 30 L30 38 Z" fill="#3e7bbf"/></svg>
-        <div><h3>MATLAB / Simulink</h3><p>Modèles temps réel, contrôle, post-traitement</p></div>
+        <div><h3>MATLAB / Simulink</h3><p data-i18n="log.mat">Modèles temps réel, contrôle, post-traitement</p></div>
       </div>
       <div class="tool reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1c2230"/><path d="M23.5 8c-6 0-6.5 2.6-6.5 4.6V17h7v2H14c-3.4 0-6 2.4-6 7s2.4 7 5.6 7H17v-4.5c0-3 2.5-5.5 5.5-5.5h6c2.5 0 4.5-2 4.5-4.5v-5.9C33 9.9 30.6 8 23.5 8z" fill="#3e7bbf"/><path d="M24.5 40c6 0 6.5-2.6 6.5-4.6V31h-7v-2h10c3.4 0 6-2.4 6-7s-2.4-7-5.6-7H31v4.5c0 3-2.5 5.5-5.5 5.5h-6c-2.5 0-4.5 2-4.5 4.5v5.9C15 38.1 17.4 40 24.5 40z" fill="#f2c94c"/><circle cx="21" cy="12.3" r="1.6" fill="#fff"/><circle cx="27" cy="35.7" r="1.6" fill="#fff"/></svg>
-        <div><h3>Python</h3><p>Automatisation, analyse de données, rapports</p></div>
+        <div><h3>Python</h3><p data-i18n="log.py">Automatisation, analyse de données, rapports</p></div>
       </div>
       <div class="tool reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#10233f"/><text x="24" y="30" font-size="14" font-weight="800" fill="#fff" text-anchor="middle" font-family="Segoe UI,Arial" letter-spacing="1">AVL</text><path d="M10 36 H38" stroke="#5fb3c9" stroke-width="2.5"/></svg>
-        <div><h3>AVL Model.CONNECT / PUMA</h3><p>Co-simulation, intégration modèles sur bancs</p></div>
+        <div><h3>AVL Model.CONNECT / PUMA</h3><p data-i18n="log.avl">Co-simulation, intégration modèles sur bancs</p></div>
+      </div>
+      <div class="tool reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#10233f"/><text x="24" y="22" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Segoe UI,Arial" letter-spacing="1">AVL</text><path d="M9 37 L16 31 L22 34 L29 26 L35 29 L40 22" stroke="#f2a04a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>AVL Concerto</h3><p data-i18n="log.concerto">Post-traitement et analyse des mesures d'essais</p></div>
       </div>
       <div class="tool reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2b2614"/><rect x="12" y="24" width="6" height="14" rx="1.5" fill="#f2c94c" opacity=".6"/><rect x="21" y="16" width="6" height="22" rx="1.5" fill="#f2c94c" opacity=".8"/><rect x="30" y="10" width="6" height="28" rx="1.5" fill="#f2c94c"/></svg>
-        <div><h3>Power BI</h3><p>Tableaux de bord et analyse de données</p></div>
+        <div><h3>Power BI</h3><p data-i18n="log.pbi">Tableaux de bord et analyse de données</p></div>
       </div>
       <div class="tool reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14281d"/><g fill="#4caf7a"><rect x="10" y="12" width="16" height="5" rx="2"/><rect x="18" y="21" width="18" height="5" rx="2" opacity=".8"/><rect x="24" y="30" width="14" height="5" rx="2" opacity=".6"/></g></svg>
-        <div><h3>MS Project</h3><p>Planification et suivi de projets</p></div>
+        <div><h3>MS Project</h3><p data-i18n="log.msp">Planification et suivi de projets</p></div>
       </div>
     </div>
   </div>
@@ -375,26 +459,36 @@
 
 <!-- ============ FORMATION ============ -->
 <!-- Certificats : déposer les PDF dans le dossier certificats/ avec les noms indiqués dans href. -->
-<section class="section alt" id="formation">
+<section class="section" id="formation">
   <div class="wrap">
-    <div class="eyebrow">07 · Diplômes &amp; certifications</div>
-    <h2>Formation</h2>
+    <div class="eyebrow" data-i18n="form.eyebrow">08 · Diplômes &amp; certifications</div>
+    <h2 data-i18n="form.h2">Formation</h2>
 
     <div class="edu">
       <div class="degree reveal">
         <div class="deg-year">2016 – 2019</div>
-        <h3>Diplôme d'Ingénieur d'État en Mécanique Générale</h3>
-        <p>École Mohammadia des Ingénieurs (EMI), Rabat</p>
+        <h3 data-i18n="form.d1">Diplôme d'Ingénieur d'État en Mécanique Générale</h3>
+        <p data-i18n="form.d1p">École Mohammadia des Ingénieurs (EMI), Rabat</p>
       </div>
       <div class="degree reveal">
         <div class="deg-year">2014 – 2016</div>
-        <h3>Classes préparatoires MP</h3>
-        <p>CPGE Moulay Abdellah, Safi, Maroc</p>
+        <h3 data-i18n="form.d2">Classes préparatoires MP</h3>
+        <p data-i18n="form.d2p">CPGE Moulay Abdellah, Safi, Maroc</p>
       </div>
     </div>
 
-    <h3 class="sub">Certificats &amp; formations</h3>
+    <h3 class="sub" data-i18n="form.certs">Certificats &amp; formations</h3>
     <div class="certs">
+      <div class="cert reveal">
+        <div class="cert-ic">◆</div>
+        <div class="cert-body"><h4>Testbed.CONNECT &amp; Model.CONNECT</h4><p data-i18n="cert.mc">AVL, Graz · octobre 2024</p></div>
+        <a class="cert-btn" href="certificats/model-connect-avl.pdf" target="_blank" rel="noopener">PDF</a>
+      </div>
+      <div class="cert reveal">
+        <div class="cert-ic">◆</div>
+        <div class="cert-body"><h4 data-i18n="cert.ff">Attestation d'aptitude fluides frigorigènes · Cat. V</h4><p data-i18n="cert.ffp">Apave · climatisation des véhicules · déc. 2025</p></div>
+        <a class="cert-btn" href="certificats/attestation-fluides-frigorigenes-cat5.pdf" target="_blank" rel="noopener">PDF</a>
+      </div>
       <div class="cert reveal">
         <div class="cert-ic">◆</div>
         <div class="cert-body"><h4>Simcenter Amesim</h4><p>Siemens</p></div>
@@ -402,28 +496,18 @@
       </div>
       <div class="cert reveal">
         <div class="cert-ic">◆</div>
-        <div class="cert-body"><h4>Model.CONNECT</h4><p>AVL</p></div>
-        <a class="cert-btn" href="certificats/model-connect-avl.pdf" target="_blank" rel="noopener">PDF</a>
+        <div class="cert-body"><h4>Python 3</h4><p data-i18n="cert.py">Cours certifiant</p></div>
+        <a class="cert-btn" href="https://lnkd.in/p/eNj4Ebn8" target="_blank" rel="noopener" data-i18n="cert.see">Voir ↗</a>
       </div>
       <div class="cert reveal">
         <div class="cert-ic">◆</div>
-        <div class="cert-body"><h4>Attestation d'aptitude fluides frigorigènes · Cat. 1</h4><p>Manipulation des fluides frigorigènes</p></div>
-        <a class="cert-btn" href="certificats/attestation-fluides-frigorigenes-cat1.pdf" target="_blank" rel="noopener">PDF</a>
+        <div class="cert-body"><h4 data-i18n="cert.msp">Gestion de projets avec Microsoft Project</h4><p data-i18n="cert.mspp">Certificat</p></div>
+        <a class="cert-btn" href="https://lnkd.in/p/ehj3baze" target="_blank" rel="noopener" data-i18n="cert.see">Voir ↗</a>
       </div>
       <div class="cert reveal">
         <div class="cert-ic">◆</div>
-        <div class="cert-body"><h4>Python 3</h4><p>Cours certifiant</p></div>
-        <a class="cert-btn" href="https://lnkd.in/p/eNj4Ebn8" target="_blank" rel="noopener">Voir ↗</a>
-      </div>
-      <div class="cert reveal">
-        <div class="cert-ic">◆</div>
-        <div class="cert-body"><h4>Gestion de projets avec Microsoft Project</h4><p>Certificat</p></div>
-        <a class="cert-btn" href="https://lnkd.in/p/ehj3baze" target="_blank" rel="noopener">Voir ↗</a>
-      </div>
-      <div class="cert reveal">
-        <div class="cert-ic">◆</div>
-        <div class="cert-body"><h4>Power BI &amp; analyse de données</h4><p>Alison</p></div>
-        <a class="cert-btn" href="https://lnkd.in/p/eRar-nYR" target="_blank" rel="noopener">Voir ↗</a>
+        <div class="cert-body"><h4 data-i18n="cert.pbi">Power BI &amp; analyse de données</h4><p>Alison</p></div>
+        <a class="cert-btn" href="https://lnkd.in/p/eRar-nYR" target="_blank" rel="noopener" data-i18n="cert.see">Voir ↗</a>
       </div>
     </div>
   </div>
@@ -433,14 +517,14 @@
 <section class="section contact" id="contact">
   <div class="wrap contact-in">
     <div>
-      <div class="eyebrow">08 · Contact</div>
-      <h2>Parlons de votre prochain projet thermique</h2>
-      <p>Disponible début mars 2027, mobile partout en France.</p>
+      <div class="eyebrow" data-i18n="ct.eyebrow">09 · Contact</div>
+      <h2 data-i18n="ct.h2">Parlons de votre prochain projet thermique</h2>
+      <p data-i18n="ct.p">Disponible début mars 2027, mobile partout en France.</p>
     </div>
     <div class="contact-list">
       <a href="mailto:n.elmaamouri@gmail.com"><span class="ci">@</span>n.elmaamouri@gmail.com</a>
       <a href="https://www.linkedin.com/in/n-elmaamouri" target="_blank" rel="noopener"><span class="ci">in</span>linkedin.com/in/n-elmaamouri</a>
-      <a href="assets/CV_Nadir_EL_MAAMOURI.pdf" target="_blank" rel="noopener"><span class="ci">CV</span>Télécharger le CV (PDF)</a>
+      <a href="assets/CV_Nadir_EL_MAAMOURI.pdf" data-cv target="_blank" rel="noopener"><span class="ci">CV</span><span data-i18n="ct.cv">Télécharger le CV (PDF)</span></a>
       <div class="loc"><span class="ci">⌖</span>Noyon (60), France</div>
     </div>
   </div>
@@ -448,9 +532,10 @@
 
 <footer class="foot">
   <div class="thermal-band"></div>
-  <div class="wrap foot-in">© 2026 Nadir EL MAAMOURI · Ingénieur Simulation &amp; Gestion Thermique Véhicule</div>
+  <div class="wrap foot-in" data-i18n="foot">© 2026 Nadir EL MAAMOURI · Ingénieur Simulation &amp; Gestion Thermique Véhicule</div>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

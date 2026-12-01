@@ -12,12 +12,70 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
 
+// Sous-menus : ouverts au survol sur ordinateur, au clic sur écran tactile et dans le menu mobile
+const dds = [...document.querySelectorAll('.dd')];
+const closeDd = except => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', false); } });
+dds.forEach(d => {
+  const btn = d.querySelector('.dd-btn');
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = d.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    closeDd(d);
+  });
+  d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeDd()));
+});
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDd(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDd(); });
+
 // Lien actif selon la section visible
 const navMap = new Map([...links.querySelectorAll('a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a]));
 const sectionObs = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { navMap.forEach(a => a.classList.remove('active')); navMap.get(e.target.id)?.classList.add('active'); }
+  if (!e.isIntersecting) return;
+  navMap.forEach(a => a.classList.remove('active'));
+  links.querySelectorAll('.dd-btn').forEach(b => b.classList.remove('active'));
+  const a = navMap.get(e.target.id);
+  if (a) { a.classList.add('active'); a.closest('.dd')?.querySelector('.dd-btn').classList.add('active'); }
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
+
+/* ===================== Langue FR / EN ===================== */
+// Ordre de priorité : ?lang=en dans l'adresse, puis le dernier choix du visiteur, puis la langue du navigateur.
+const FR = {};
+let currentLang = 'fr';
+const numSuffix = el => (currentLang === 'en' && el.dataset.suffixEn !== undefined ? el.dataset.suffixEn : el.dataset.suffix) || '';
+document.querySelectorAll('[data-i18n]').forEach(el => { FR[el.dataset.i18n] = el.innerHTML; });
+document.querySelectorAll('[data-i18n-alt]').forEach(el => { FR['alt:' + el.dataset.i18nAlt] = el.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(el => { FR['aria:' + el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+FR['meta.title'] = document.title;
+const metaDesc = document.querySelector('meta[name="description"]');
+FR['meta.desc'] = metaDesc.content;
+
+function setLang(lang, save) {
+  currentLang = lang === 'en' ? 'en' : 'fr';
+  const EN = window.I18N_EN, en = currentLang === 'en';
+  const pick = (k, frVal) => (en && EN[k] !== undefined ? EN[k] : frVal);
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = pick(el.dataset.i18n, FR[el.dataset.i18n]); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = pick(el.dataset.i18nAlt, FR['alt:' + el.dataset.i18nAlt]); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', pick(el.dataset.i18nAria, FR['aria:' + el.dataset.i18nAria])); });
+  document.title = pick('meta.title', FR['meta.title']);
+  metaDesc.content = pick('meta.desc', FR['meta.desc']);
+  document.querySelectorAll('a[data-cv]').forEach(a => { a.href = window.CV_BY_LANG[currentLang]; });
+  document.querySelectorAll('.num[data-done="1"]').forEach(el => { el.innerHTML = (el.dataset.prefix || '') + el.dataset.count + numSuffix(el); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === currentLang));
+  if (window.drawCanvasLabels) window.drawCanvasLabels(en ? EN : window.I18N_FR_CANVAS);
+  if (save) { try { localStorage.setItem('lang', currentLang); } catch (e) {} }
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  const guess = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  const start = q || saved || guess;
+  if (start === 'en') setLang('en', false);
+})();
 
 /* ===================== Apparition + compteurs ===================== */
 const reveal = new IntersectionObserver(entries => entries.forEach(e => {
@@ -28,11 +86,11 @@ document.querySelectorAll('.reveal, .skill').forEach(el => reveal.observe(el));
 
 const counter = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
-  const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || '';
   const t0 = performance.now(), dur = 1400;
   const step = t => {
     const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-    el.innerHTML = pre + v + suf;
+    el.dataset.done = p >= 1 ? '1' : ''; el.innerHTML = pre + v + numSuffix(el);
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step); counter.unobserve(el);
@@ -170,25 +228,34 @@ document.querySelectorAll('.media[data-ph]').forEach((m, i) => {
     g.beginPath(); g.moveTo(px, py); g.lineTo(tx, ty); g.lineTo(tx + 10 * k * dir, ty); g.stroke();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 3 * k, 0, 7); g.fill();
     g.strokeStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(px, py, 6 * k, 0, 7); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,0.85)'; g.textAlign = align === 'right' ? 'right' : 'left';
-    g.fillText(label, tx + 14 * k * dir, ty);
+    labelPos.push([label, tx + 14 * k * dir, ty, align === 'right' ? 'right' : 'left']);
     return [px, py];
   };
+  const labelPos = [];
   const pts = [
-    probe(285, 152, 330, 314, 'Batterie', 'right'),
-    probe(470, 134, 610, 314, 'e-Moteur / onduleur', 'left'),
-    probe(300, 86, 300, 22, 'Habitacle · HVAC / PAC', 'right'),
-    probe(20, 128, 40, 314, 'Radiateur', 'left')
+    probe(285, 152, 330, 314, 'canvas.bat', 'right'),
+    probe(470, 134, 610, 314, 'canvas.mot', 'left'),
+    probe(300, 86, 300, 22, 'canvas.hab', 'right'),
+    probe(20, 128, 40, 314, 'canvas.rad', 'left')
   ];
 
   // Barre de couleurs
   const bx = 570 * k, by = 18 * k, bw = 160 * k, bh = 7 * k;
   for (let i = 0; i < bw; i++) { const [r, gg, b] = cmap(14 + 36 * i / bw); g.fillStyle = `rgb(${r},${gg},${b})`; g.fillRect(bx + i, by, 1, bh); }
   g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = 1; g.strokeRect(bx - .5, by - .5, bw + 1, bh + 1);
-  g.fillStyle = 'rgba(255,255,255,0.65)'; g.font = `${11 * k}px ${font}`; g.textBaseline = 'top';
-  g.textAlign = 'left'; g.fillText('froid', bx, by + 12 * k);
-  g.textAlign = 'right'; g.fillText('chaud', bx + bw, by + 12 * k);
-  g.textBaseline = 'middle'; g.fillText('Température', bx - 8 * k, by + 4 * k);
+
+  // Textes dessinés à part pour pouvoir changer de langue sans tout recalculer
+  const clean = g.getImageData(0, 0, W, H);
+  window.drawCanvasLabels = L => {
+    g.putImageData(clean, 0, 0);
+    g.font = `${12.5 * k}px ${font}`; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,0.85)';
+    labelPos.forEach(([key, x, y, al]) => { g.textAlign = al; g.fillText(L[key], x, y); });
+    g.fillStyle = 'rgba(255,255,255,0.65)'; g.font = `${11 * k}px ${font}`; g.textBaseline = 'top';
+    g.textAlign = 'left'; g.fillText(L['canvas.cold'], bx, by + 12 * k);
+    g.textAlign = 'right'; g.fillText(L['canvas.hot'], bx + bw, by + 12 * k);
+    g.textBaseline = 'middle'; g.fillText(L['canvas.temp'], bx - 8 * k, by + 4 * k);
+  };
+  window.drawCanvasLabels(currentLang === 'en' ? window.I18N_EN : window.I18N_FR_CANVAS);
 
   // Animation : particules d'air le long des lignes de courant + sondes pulsantes
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

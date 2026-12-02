@@ -161,4 +161,4 @@ window.I18N_FR_CANVAS = {
 };
 
 /* CV à télécharger selon la langue */
-window.CV_BY_LANG = { fr: 'assets/CV_Nadir_EL_MAAMOURI.pdf', en: 'assets/CV_Nadir_EL_MAAMOURI_EN.pdf' };
+window.CV_BY_LANG = { fr: 'assets/CV_Nadir_EL_MAAMOURI_ATS_Moderne.pdf', en: 'assets/CV_Nadir_EL_MAAMOURI_ATS_Modern_EN.pdf' };

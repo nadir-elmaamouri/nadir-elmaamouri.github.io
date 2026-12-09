@@ -147,6 +147,10 @@ window.I18N_EN = {
   'cert.py': 'Certified course', 'cert.see': 'View ↗',
   'cert.msp': 'Project management with Microsoft Project', 'cert.mspp': 'Certificate',
   'cert.pbi': 'Power BI &amp; data analysis',
+  'cert.am1': 'Simcenter Amesim · Thermal fluid systems', 'cert.am1p': 'Siemens · Design and Simulate Thermal Fluid Systems · July 2024',
+  'cert.am2': 'Simcenter Amesim · Two-phase flow', 'cert.am2p': 'Siemens · Design and Simulate Two-Phase Flow Systems · July 2024',
+  'cert.am3': 'Simcenter Amesim · Air conditioning', 'cert.am3p': 'Siemens · Air Conditioning Systems · July 2024',
+  'cert.am4': 'Simcenter Amesim · Electric storage', 'cert.am4p': 'Siemens · Design and Simulate Electric Storage Systems · July 2024',
 
   'ct.eyebrow': '09 · Contact', 'ct.h2': 'Let\'s talk about your next thermal project',
   'ct.p': 'Available from early March 2027, open to relocation anywhere in France.',

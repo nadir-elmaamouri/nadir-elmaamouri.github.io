@@ -105,11 +105,14 @@ const PH = {
   battery: '<rect x="80" y="60" width="150" height="80" rx="10" fill="none" stroke="#fff" stroke-width="3"/><rect x="230" y="85" width="12" height="30" rx="3" fill="#fff"/><path d="M165 70 l-25 35 h22 l-10 30 30 -40 h-22z" fill="#fff"/>',
   curve:   '<path d="M60 160 H260 M60 160 V40" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M70 140 C120 130 150 60 250 55" stroke="#fff" stroke-width="3" fill="none"/><g fill="#f2a04a"><circle cx="90" cy="134" r="4"/><circle cx="125" cy="118" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="200" cy="64" r="4"/><circle cx="240" cy="58" r="4"/></g>',
   code:    '<rect x="70" y="45" width="180" height="110" rx="8" fill="#16191c" fill-opacity=".55" stroke="#fff" stroke-opacity=".6"/><g stroke-width="5" stroke-linecap="round"><path d="M90 75 h50" stroke="#f2a04a"/><path d="M105 95 h80" stroke="#8fb1d6"/><path d="M105 115 h55" stroke="#e8e0a8"/><path d="M90 135 h30" stroke="#5fb3c9"/></g>',
+  chiller: '<rect x="90" y="50" width="140" height="100" rx="10" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><g stroke="#fff" stroke-width="2" stroke-opacity=".55"><path d="M105 70 h110 M105 90 h110 M105 110 h110 M105 130 h110"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M160 64 v72 M129 82 l62 36 M129 118 l62 -36"/></g><path d="M60 80 h30 M230 120 h30" stroke="#f2a04a" stroke-width="4"/><path d="M60 120 h30 M230 80 h30" stroke="#8fb1d6" stroke-width="4"/>',
+  mchp:    '<rect x="70" y="60" width="180" height="80" rx="10" fill="none" stroke="#fff" stroke-width="3"/><rect x="250" y="88" width="12" height="24" rx="3" fill="#fff"/><g stroke-width="5" stroke-linecap="round"><path d="M90 80 h140" stroke="#8fb1d6"/><path d="M90 100 h140" stroke="#5fb3c9"/><path d="M90 120 h140" stroke="#8fb1d6"/></g><path d="M60 160 C110 150 140 175 190 160 S250 150 270 158" stroke="#f2a04a" stroke-width="3" fill="none"/>',
   cfd:     '<g fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".75"><path d="M40 70 C110 70 130 100 160 100 S220 70 280 70"/><path d="M40 100 C110 100 130 130 160 130 S220 100 280 100"/><path d="M40 130 C110 130 130 160 160 160 S220 130 280 130"/></g><ellipse cx="160" cy="80" rx="34" ry="14" fill="#16191c" fill-opacity=".6" stroke="#fff"/>'
 };
 const GR = {
   talk: ['#1d3b73', '#d9472b'], event: ['#2f6fb0', '#5fb3c9'], battery: ['#8c1d2a', '#f2a04a'],
-  curve: ['#1d3b73', '#5fb3c9'], code: ['#2a2f35', '#e8e0a8'], cfd: ['#2f6fb0', '#e8e0a8']
+  curve: ['#1d3b73', '#5fb3c9'], code: ['#2a2f35', '#e8e0a8'], cfd: ['#2f6fb0', '#e8e0a8'],
+  chiller: ['#1d3b73', '#5fb3c9'], mchp: ['#8c1d2a', '#2f6fb0']
 };
 document.querySelectorAll('.media[data-ph]').forEach((m, i) => {
   const k = m.dataset.ph, [c1, c2] = GR[k] || GR.cfd;
@@ -290,3 +293,70 @@ if (lb) {
   lb.addEventListener('click', () => { lb.hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
 }
+
+/* ===================== Refonte visuelle ===================== */
+// Barre de progression de lecture + boutons flottants (après le héros)
+(() => {
+  const bar = document.querySelector('.progress span'), fab = document.querySelector('.fab'), hero = document.querySelector('.hero');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    if (fab && hero) fab.classList.toggle('show', scrollY > hero.offsetHeight * .7);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+})();
+
+// Schéma de la boucle thermique : apparition progressive
+document.querySelectorAll('.tloop').forEach(el => reveal.observe(el));
+
+// Cartes des réalisations : le texte s'ouvre au toucher (écrans tactiles)
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const was = c.classList.contains('open');
+  document.querySelectorAll('.card.open').forEach(o => o.classList.remove('open'));
+  if (!was) c.classList.add('open');
+}));
+
+// Carrousels : flèches, points, glissement, défilement automatique (en pause au survol / si un détail est ouvert)
+document.querySelectorAll('.slider').forEach(sl => {
+  const track = sl.querySelector('.slides'), slides = [...track.children], dots = sl.querySelector('.sl-dots');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, hover = false, visible = false;
+  slides.forEach((_, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(k + 1));
+    b.addEventListener('click', () => go(k, true)); dots.appendChild(b);
+  });
+  function go(k, user) {
+    i = (k + slides.length) % slides.length;
+    track.style.transform = `translateX(${-100 * i}%)`;
+    [...dots.children].forEach((d, n) => d.setAttribute('aria-current', n === i));
+    slides.forEach((s, n) => s.setAttribute('aria-hidden', n !== i));
+    if (user) restart();
+  }
+  const paused = () => hover || !visible || document.hidden || sl.querySelector('details[open]');
+  function restart() { clearInterval(timer); if (!reduce && sl.dataset.auto) timer = setInterval(() => { if (!paused()) go(i + 1); }, +sl.dataset.auto); }
+  sl.querySelector('.sl-prev')?.addEventListener('click', () => go(i - 1, true));
+  sl.querySelector('.sl-next')?.addEventListener('click', () => go(i + 1, true));
+  sl.addEventListener('mouseenter', () => hover = true); sl.addEventListener('mouseleave', () => hover = false);
+  sl.addEventListener('focusin', () => hover = true); sl.addEventListener('focusout', () => hover = false);
+  sl.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1, true); if (e.key === 'ArrowRight') go(i + 1, true); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(sl);
+  // Glissement au doigt ; un vrai glissement n'ouvre pas l'agrandissement de la photo
+  let x0 = null, moved = false;
+  track.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+  track.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { moved = true; go(i + (dx < 0 ? 1 : -1), true); }
+  });
+  track.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  go(0); restart();
+});
+
+// Version téléphone : boutons « En savoir plus / Voir le détail / Lire la recommandation »
+document.querySelectorAll('.mfold-btn').forEach(b => {
+  const box = b.nextElementSibling;
+  b.addEventListener('click', () => {
+    const open = box.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+  });
+});

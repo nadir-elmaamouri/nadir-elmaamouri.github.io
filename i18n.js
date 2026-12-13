@@ -155,7 +155,38 @@ window.I18N_EN = {
   'ct.eyebrow': '09 · Contact', 'ct.h2': 'Let\'s talk about your next thermal project',
   'ct.p': 'Available from early March 2027, open to relocation anywhere in France.',
   'ct.cv': 'Download CV (PDF)',
-  'foot': '© 2026 Nadir EL MAAMOURI · Vehicle Thermal Management &amp; Simulation Engineer'
+  'foot': '© 2026 Nadir EL MAAMOURI · Vehicle Thermal Management &amp; Simulation Engineer',
+
+  /* ----- Refonte visuelle (chiffres, frise, cartes, carrousels, schéma) ----- */
+  'stat.5': 'Presenter Award · GT-SUITE Conference 2026',
+  'more.read': 'Read more',
+  'vtms.short': 'The real thermal system tested on the bench, inside a vehicle and climate simulated in real time. No prototype, no dependence on the weather.',
+  'vtms.r1s': 'Vehicle, climate and drive cycles simulated around the unit under test.',
+  'vtms.r2s': 'Co-simulation and signal exchange between models and bench.',
+  'sl.prev': 'Previous', 'sl.next': 'Next',
+  'c1.m1': 'mean model error', 'c1.m2': 'new designs validated', 'c1.m3': 'Presenter Award',
+  'real.hint': 'Hover over or tap a card for details.',
+  'cert.amg': 'Simcenter Amesim · 4 Siemens courses', 'cert.amgp': 'July 2024',
+  'cert.amp1': 'Thermal fluids', 'cert.amp2': 'Two-phase flow', 'cert.amp3': 'Air conditioning', 'cert.amp4': 'Electric storage',
+  'cert.other': 'Other certificates', 'cert.otherp': 'Certified online courses',
+  'log.ansys': 'Numerical simulation: CFD, thermal and structural',
+  'log.catia': '3D CAD, geometry preparation for simulation',
+  'log.iah': 'Artificial intelligence', 'log.ia': 'AI tools to automate analysis, coding and reporting',
+  'c7.badge': 'Project · DANA · Project management',
+  'c7.h3': 'Chiller: sizing led end to end',
+  'c7.p': 'Coordinated prototypists, 1D simulation and 3D CFD engineers, the test lab and customers, through to a final sizing methodology now used for RFI/RFQ responses.',
+  'c8.badge': 'Research · DANA × university',
+  'c8.h3': 'MCHP battery cooling: research partnership',
+  'c8.p': 'Led the evaluation of MCHP cooling solutions to cut charging time, with a university and suppliers: thermal and electrical modelling of the battery and BMS, 1D/3D simulation and physical testing.',
+  'moi.pitch': '7 years of vehicle thermal simulation, at <b>Stellantis</b> then <b>DANA</b>: from 0D/1D and CFD models all the way to the HiL bench.',
+  'chip.bat': 'Battery', 'chip.ep': 'Power electronics', 'chip.ff': 'Refrigerants', 'chip.hil': 'Real-time HiL',
+  'more.detail': 'See details', 'more.reco': 'Read the full recommendation',
+  'win.d1': 'fast-charging time', 'win.d2': 'simulation / test deviation', 'win.d3': 'post-processing time',
+  'win.s1': 'coolant, air and HVAC loops', 'win.s2': 'pressure drop, heat transfer', 'win.s3': 'Monte Carlo, robustness',
+  'reco.s1': '“A pillar of the thermal simulation team. I recommend him without hesitation.”',
+  'reco.s2': '“His 1D models let us validate design choices very early.”',
+  'reco.s3': '“Nadir played a key role in commissioning our AVL ThermalLab VTMS bench.”',
+  'fab.cv': 'CV'
 };
 
 /* Libellés français de la carte thermique (dessinée en JavaScript) */
